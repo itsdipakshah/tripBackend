@@ -17,9 +17,10 @@ app.use(express.json());
 // app.use(authorization);
 
 app.use(cors({
-    origin:[process.env.FRONTEND_URI || "http://localhost:5173"],
+    origin:[process.env.FRONTEND_URI || "https://ghuumphir.netlify.app"],
     methods:["POST","GET","PUT","DELETE" ,"PATCH","OPTIONS"],
-    allowedHeaders:["content-Type", "Authorization"]
+    allowedHeaders:["content-Type", "Authorization"],
+    optionsSuccessStatus: 200
 }));
 
 app.use('/api/auth', Authrouter)
